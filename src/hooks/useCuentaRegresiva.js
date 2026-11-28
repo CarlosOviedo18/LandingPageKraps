@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { FECHA_APERTURA } from '../data/lanzamiento.js'
 
-function calcular() {
-  const restante = Math.max(0, FECHA_APERTURA.getTime() - Date.now())
+function calcular(fecha) {
+  if (!fecha) return { dias: 0, horas: 0, min: 0, seg: 0, terminado: true }
+  const restante = Math.max(0, fecha.getTime() - Date.now())
   const s = Math.floor(restante / 1000)
   return {
     dias: Math.floor(s / 86400),
@@ -13,15 +14,15 @@ function calcular() {
   }
 }
 
-// Tiempo que falta para FECHA_APERTURA, actualizado cada segundo
-export function useCuentaRegresiva() {
-  const [tiempo, setTiempo] = useState(calcular)
+// Tiempo que falta para una fecha (por defecto FECHA_APERTURA), actualizado cada segundo
+export function useCuentaRegresiva(fecha = FECHA_APERTURA) {
+  const [tiempo, setTiempo] = useState(() => calcular(fecha))
 
   useEffect(() => {
     if (tiempo.terminado) return
-    const id = setInterval(() => setTiempo(calcular()), 1000)
+    const id = setInterval(() => setTiempo(calcular(fecha)), 1000)
     return () => clearInterval(id)
-  }, [tiempo.terminado])
+  }, [tiempo.terminado, fecha])
 
   return tiempo
 }

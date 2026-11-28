@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   --color-ink: #000000;
   --color-fondo: #F4F1E4;
@@ -9,4 +11,48 @@
   --color-neon: #B7FF5A;
   --color-void: #0B0B0B;
   --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+/* ── Retos: asfalto ─────────────────────────────────────────── */
+/* Fondo gris carbón con grano (ruido SVG) para el "Paseo de la Fama en el asfalto" */
+@utility asfalto {
+  background-color: #161616;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, #262626 0%, #161616 60%, #0e0e0e 100%);
+}
+
+/* Línea discontinua de carretera (centro) */
+@utility linea-carretera {
+  background-image: repeating-linear-gradient(90deg, #f4d23c 0 48px, transparent 48px 84px);
+  height: 4px;
+}
+
+@keyframes brillo-leyenda {
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(183 255 90 / 0.55)); }
+  50% { filter: drop-shadow(0 0 18px rgb(183 255 90 / 0.9)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-vertical { animation: none; }
 }

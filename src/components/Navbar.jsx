@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router'
+import { AnimatePresence, motion } from 'motion/react'
 import logoIvory from '../assets/logo-marca-ivory.svg'
 import logoInk from '../assets/logo-marca-ink.svg'
 import { redes } from '../data/redes.js'
@@ -8,6 +9,7 @@ const links = [
   { label: 'Drop #000', href: '/#drop-00' },
   { label: 'Primeros 5', href: '/#primeros-5' },
   { label: 'Jersey', href: '/#jersey' },
+  // { label: 'Retos', href: '/retos' },
 ]
 
 function Navbar({ abierto }) {
@@ -31,7 +33,13 @@ function Navbar({ abierto }) {
             <ul className={`hidden items-center gap-8 text-xs leading-[1.4] uppercase tracking-[0.72px] lg:flex ${claro ? 'text-ink' : 'text-ivory'}`}>
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={`transition-colors ${claro ? 'hover:text-morado' : 'hover:text-neon'}`}>
+                  {/* Subrayado que crece desde la izquierda al pasar el mouse */}
+                  <a
+                    href={link.href}
+                    className={`relative py-1 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                      claro ? 'hover:text-morado' : 'hover:text-neon'
+                    }`}
+                  >
                     {link.label}
                   </a>
                 </li>
@@ -50,8 +58,16 @@ function Navbar({ abierto }) {
       </nav>
 
       {/* Móvil: menú abierto a pantalla completa */}
+      <AnimatePresence>
       {menuAbierto && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-fondo px-5 pt-5 pb-8 text-ink lg:hidden">
+        <motion.div
+          data-lenis-prevent
+          initial={{ clipPath: 'inset(0 0 100% 0)' }}
+          animate={{ clipPath: 'inset(0 0 0% 0)' }}
+          exit={{ clipPath: 'inset(0 0 100% 0)' }}
+          transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-fondo px-5 pt-5 pb-8 text-ink lg:hidden"
+        >
           <div className="flex items-center justify-between">
             <a href="/" onClick={cerrar} className="flex items-center gap-2">
               <img src={logoInk} alt="" className="h-[22.008px] w-7" />
@@ -63,12 +79,17 @@ function Navbar({ abierto }) {
           </div>
 
           <ul className="border-b border-ink">
-            {links.map((link) => (
-              <li key={link.href}>
+            {links.map((link, i) => (
+              <motion.li
+                key={link.href}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 + i * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <a href={link.href} onClick={cerrar} className="block border-t border-ink py-[22px] text-[32px] leading-[1.2] font-bold tracking-[-0.32px]">
                   {link.label}
                 </a>
-              </li>
+              </motion.li>
             ))}
           </ul>
 
@@ -81,8 +102,9 @@ function Navbar({ abierto }) {
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   )
 }
