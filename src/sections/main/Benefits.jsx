@@ -1,9 +1,9 @@
 import Aparecer from '@/components/Aparecer.jsx'
 
 const beneficios = [
-  { titulo: 'Acceso anticipado al Drop #001', texto: 'Compran antes que nadie cuando salga el siguiente drop.' },
+  { titulo: 'Primero en todo lo que venga', texto: 'Los fundadores tienen acceso antes que nadie a lo que siga de Kraps.' },
   { titulo: 'Numerado a mano', texto: 'Cada jersey lleva su tarjeta numerada a mano' },
-  { titulo: 'Tu nombre en la página', texto: 'Aparece aquí, en la lista de los primeros 5.' },
+  { titulo: 'Tu nombre en la página', texto: 'Aparece aquí, en el muro de fundadores.' },
 ]
 
 function Benefits() {
@@ -11,7 +11,7 @@ function Benefits() {
     <section className="bg-fondo text-ink">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pb-16 lg:gap-9 lg:px-10 lg:pb-[110px]">
         <Aparecer>
-          <p className="text-xs leading-[1.4] font-bold uppercase tracking-[0.72px]">Lo que se llevan los primeros 5</p>
+          <p className="text-xs leading-[1.4] font-bold uppercase tracking-[0.72px]">Lo que recibe un fundador</p>
         </Aparecer>
         <div className="flex flex-col lg:flex-row lg:gap-[30px]">
           {beneficios.map((b, i) => (

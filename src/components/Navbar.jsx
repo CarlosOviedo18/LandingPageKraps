@@ -7,7 +7,7 @@ import { redes } from '../data/redes.js'
 
 const links = [
   { label: 'Drop #000', href: '/#drop-00' },
-  { label: 'Primeros 5', href: '/#primeros-5' },
+  { label: 'Fundadores', href: '/#fundadores' },
   { label: 'Jersey', href: '/#jersey' },
   // { label: 'Retos', href: '/retos' },
 ]

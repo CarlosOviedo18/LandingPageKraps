@@ -7,7 +7,7 @@ import Form from '../../components/Form.jsx'
 import jersey from '../../assets/jersey-adelante.jpeg'
 import jerseyEspalda from '../../assets/jersey-espaldaa.jpeg'
 import jerseyManga from '../../assets/jersey-manga.jpeg'
-import { total, quedan, tallas } from '../../data/compradores.js'
+import { total, tallas } from '../../data/compradores.js'
 
 
 const WHATSAPP = '50662365486'
@@ -26,7 +26,7 @@ const vistas = [
   { nombre: 'Espalda', src: jerseyEspalda },
 ]
 
-const beneficios = ['Acceso anticipado al Drop #001', 'Cada una con su tarjeta numerada a mano', 'Tu nombre en la página']
+const beneficios = ['Primero en todo lo que venga de Kraps', 'Cada una con su tarjeta numerada a mano', 'Tu nombre en el muro de fundadores']
 
 const detalles = [
   { titulo: 'Material', texto: 'Tela deportiva microperforada, resistente y liviana. Sus pequeños orificios dejan pasar el aire y ayudan a que el sudor se evapore rápido.' },
@@ -143,7 +143,7 @@ function JerseyBuy() {
           {/* Info */}
           <div className="flex w-full shrink-0 flex-col gap-8 lg:w-[480px] lg:gap-9">
             <div className="flex flex-col gap-2 font-bold lg:gap-2.5">
-              <p className="text-xs leading-[1.4] uppercase tracking-[0.72px]">Drop #000 · 5 unidades</p>
+              <p className="text-xs leading-[1.4] uppercase tracking-[0.72px]">Drop #000 · Edición Fundadores · {total} numeradas</p>
               <h1 className="text-[32px] leading-[1.2] tracking-[-0.32px]">Jersey Drop #000</h1>
               <p className="text-2xl leading-[1.3]">₡36,500</p>
             </div>
@@ -198,7 +198,7 @@ function JerseyBuy() {
 
             {/* Compra */}
             <div className="flex flex-col gap-3.5 text-xs leading-[1.6] tracking-[0.12px]">
-              <p>Quedan {quedan} de {total}. Los cinco incluyen los beneficios de los primeros 5.</p>
+              <p>Incluye todos los beneficios de fundador.</p>
               <ButtomBuy href={linkWhatsapp} disabled={!talla || !completo}>
                 {!talla ? 'Elige una talla' : !completo ? 'Completa tus datos' : 'Comprar por WhatsApp'}
               </ButtomBuy>

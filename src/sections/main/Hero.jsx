@@ -6,9 +6,9 @@ import PerfilElevacion from '@/components/retos/PerfilElevacion.jsx'
 // Línea de montaña decorativa detrás del logo
 const PERFIL = [40, 52, 48, 66, 80, 74, 92, 110, 100, 124, 140, 132, 150, 170, 160, 182, 200, 192, 214, 236, 228, 250]
 
-// Sello circular que gira: "DROP #000 · 5 UNIDADES · …"
+// Sello circular que gira: "DROP #000 · EDICIÓN FUNDADORES · …"
 function SelloGiratorio() {
-  const texto = 'DROP #000 · 5 UNIDADES · NO SE REPITE · '
+  const texto = 'DROP #000 · EDICIÓN FUNDADORES · 5 NUMERADAS · '
   return (
     <motion.svg
       viewBox="0 0 120 120"
@@ -70,7 +70,7 @@ function Hero({ abierto }) {
       >
         <div className="flex flex-col gap-1.5">
           <p className="font-bold text-neon">Drop #000</p>
-          <p>Jersey de ciclismo · 5 unidades</p>
+          <p>Jersey de ciclismo · Edición Fundadores</p>
           {abierto && (
             <a href="#jersey" className="mt-3 self-start underline transition-colors hover:text-neon">
               Ver el jersey ↓

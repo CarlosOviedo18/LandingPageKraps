@@ -3,7 +3,7 @@ import ButtomBuy from '../../components/ButtomBuy.jsx'
 import Aparecer from '@/components/Aparecer.jsx'
 import Inclinacion from '@/components/Inclinacion.jsx'
 import jersey from '../../assets/jersey-principal.jpeg'
-import { total, quedan } from '../../data/compradores.js'
+import { total } from '../../data/compradores.js'
 
 function Jersey() {
   return (
@@ -40,7 +40,7 @@ function Jersey() {
             </Aparecer>
             <Aparecer delay={0.2} className="flex flex-col gap-6 lg:gap-7">
               <p className="text-xs leading-[1.6] tracking-[0.12px]">
-                Quedan {quedan} de {total} · Tallas XS, S, M y S mujer
+                Edición Fundadores · {total} numeradas · Tallas XS, S, M y S mujer
               </p>
               <ButtomBuy to="/productos" />
               <Link to="/productos" className="self-start text-xs leading-[1.4] uppercase tracking-[0.72px] underline transition-colors hover:text-morado">
