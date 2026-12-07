@@ -15,9 +15,9 @@ export const retos = [
     estrellas: 2,
     categoria: 'Segmento competitivo',
     estado: 'activo',
-    juntada: '[fecha] · 6:00 a. m.',
-    cierre: '[fecha + 4 días]',
-    cierreFecha: null, // ej: new Date('2026-12-06T23:59:00-06:00')
+    juntada: 'Jueves 10 de diciembre · 6:30 a. m.',
+    cierre: 'Lunes 14 de diciembre · 11:59 p. m.',
+    cierreFecha: new Date('2026-12-14T23:59:00-06:00'), // null = sin cuenta regresiva, muestra el texto de "cierre"
     segmento: '[segmento de Strava]',
     premio: 'Jersey del Drop 00 + Kraps Star',
     // Datos del segmento (EJEMPLO, cámbialos por los reales de Strava)
