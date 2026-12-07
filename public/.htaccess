@@ -1,0 +1,10 @@
+# La página es de React (una sola página): si la ruta no es un archivo
+# o carpeta real (ej. /retos), el servidor manda index.html y React Router se encarga.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
