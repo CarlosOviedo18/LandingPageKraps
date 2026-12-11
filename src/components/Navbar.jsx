@@ -9,7 +9,7 @@ const links = [
   { label: 'Drop #000', href: '/#drop-00' },
   { label: 'Fundadores', href: '/#fundadores' },
   { label: 'Jersey', href: '/#jersey' },
-  { label: 'Retos', href: '/retos' },
+  // { label: 'Retos', href: '/retos' },
 ]
 
 function Navbar({ abierto }) {
